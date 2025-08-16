@@ -1,0 +1,65 @@
+name: Multi-Job CI for Data Quality & Drift
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # Deequ Quality Check
+  deequ-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Deequ Notebook
+        id: deequ
+        uses: databricks/run-notebook@v0
+        with:
+          databricks-host: ${{ secrets.DATABRICKS_HOST }}
+          databricks-token: ${{ secrets.DATABRICKS_TOKEN }}
+          workspace-notebook-path: /Repos/.../deequ_check
+          existing-cluster-id: ${{ secrets.DATABRICKS_CLUSTER_ID }}
+
+      - name: Upload Deequ Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: deequ-report
+          path: deequ_report.json
+
+  #  Drift Detection
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Drift Notebook
+        id: drift
+        uses: databricks/run-notebook@v0
+        with:
+          databricks-host: ${{ secrets.DATABRICKS_HOST }}
+          databricks-token: ${{ secrets.DATABRICKS_TOKEN }}
+          workspace-notebook-path: /Repos/.../drift_check
+          existing-cluster-id: ${{ secrets.DATABRICKS_CLUSTER_ID }}
+
+      - name: Upload Drift Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-report
+          path: drift_report.json
+
+  #  Package / Deploy
+  package-deploy:
+    runs-on: ubuntu-latest
+    needs: [deequ-check, drift-check] # Wait for both jobs to pass
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Artefacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ./reports
+
+      - name: Decide Deploy or Rollback
+        run: |
+          echo "Inspecting reports..."
+          # Add logic to decide deployment or rollback
