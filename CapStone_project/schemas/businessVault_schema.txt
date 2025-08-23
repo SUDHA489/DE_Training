@@ -1,0 +1,25 @@
+-- Hubs
+hub_flight(hub_flight_key varchar, flight_id varchar, load_dt timestamp, record_source varchar)
+
+hub_passenger(hub_passenger_key varchar, passenger_id varchar, load_dt timestamp, record_source varchar)
+
+hub_weather(hub_weather_key varchar, weather_id varchar, load_dt timestamp, record_source varchar)
+
+hub_crew(hub_crew_key varchar, crew_id varchar, load_dt timestamp, record_source varchar)
+
+-- Links
+link_flight_passenger(link_flight_passenger_key varchar, hub_flight_key varchar, hub_passenger_key varchar, load_dt timestamp, record_source varchar)
+
+link_flight_crew(link_flight_crew_key varchar, hub_flight_key varchar, hub_crew_key varchar, load_dt timestamp, record_source varchar)
+
+link_flight_weather(link_flight_weather_key varchar, hub_flight_key varchar, hub_weather_key varchar, load_dt timestamp, record_source varchar)
+
+-- Satellites
+sat_flight_aircraft(sat_flight_key varchar, hub_flight_key varchar, aircraft_id varchar, aircraft_type varchar, origin varchar, destination varchar, flight_day date, hour_of_day int, status varchar, altitude_ft int, speed_kmph int, temperature_c int, pressure_hpa int, load_dt timestamp, record_source varchar)
+
+sat_passenger_booking(sat_passenger_key varchar, hub_passenger_key varchar, flight_id varchar, booking_day date, booking_period varchar, seat_number varchar, amount decimal, payment_method varchar, passport_number varchar, load_dt timestamp, record_source varchar)
+
+sat_weather(sat_weather_key varchar, hub_weather_key varchar, flight_id varchar, weather_day date, weather_hour int, temperature_c int, wind_kmph int, condition varchar, load_dt timestamp, record_source varchar)
+
+sat_crew_assignment(sat_crew_key varchar, hub_crew_key varchar, flight_id varchar, role varchar, assignment_day date, shift varchar, load_dt timestamp, record_source varchar)
+

@@ -1,0 +1,7 @@
+aircraft_telemetry(flight_id varchar, aircraft_id varchar, aircraft_type varchar, origin varchar, destination varchar, flight_day date, hour_of_day int, status varchar, altitude_ft int, speed_kmph int, temperature_c int, pressure_hpa int, source varchar)
+
+passenger_booking(booking_id varchar, flight_id varchar, passenger_id varchar, booking_day date, booking_period varchar, seat_number varchar, amount decimal, payment_method varchar, passport_number varchar, source varchar)
+
+weather_update(weather_id varchar, flight_id varchar, weather_day date, weather_hour int, temperature_c int, wind_kmph int, condition varchar, source varchar)
+
+crew_assignment(assignment_id varchar, flight_id varchar, crew_id varchar, role varchar, assignment_day date, shift varchar, source varchar)
